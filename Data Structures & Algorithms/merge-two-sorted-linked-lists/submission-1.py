@@ -1,0 +1,33 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
+        if not list1:
+            return list2
+        if not list2:
+            return list1
+
+        SortedList = ListNode()
+        head = SortedList
+        while list1 and list2:
+            new_node = ListNode()
+            if list1.val <= list2.val:
+                new_node = list1
+                list1 = list1.next
+            else:
+                new_node = list2
+                list2 = list2.next
+            
+            SortedList.next = new_node
+            
+            
+
+            SortedList = SortedList.next
+        
+        SortedList.next = list1 or list2
+        return head.next
+        
