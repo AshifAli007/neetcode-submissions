@@ -1,0 +1,16 @@
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        count_s = defaultdict(int)
+        count_t = defaultdict(int)
+
+        for i in range(len(s)):
+            count_s[s[i]] += 1
+        
+        for j in range(len(t)):
+            count_t[t[j]] += 1
+        
+        for key in count_s.keys():
+            if count_s[key] != count_t[key]:
+                return False
+
+        return True

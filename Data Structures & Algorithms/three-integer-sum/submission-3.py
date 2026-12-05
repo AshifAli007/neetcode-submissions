@@ -1,0 +1,21 @@
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        i = 0
+        nums.sort()
+        result = []
+        for idx, num in enumerate(nums):
+            l = idx+1
+            r = len(nums) - 1
+
+            while l < r:
+                sum = nums[idx] + nums[l] + nums[r]
+                if sum == 0:
+                    result.append([num, nums[l], nums[r]])
+                    break
+                elif sum < 0:
+                    l += 1
+                else:
+                    r -= 1
+        
+        print(result)
+        return result
